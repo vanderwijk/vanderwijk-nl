@@ -38,7 +38,7 @@
       resize: vertical;
     }
   </style>
-</head>
+<style>.contact-form .hp{position:absolute;left:-9999px}.contact-form .cf-turnstile{margin-bottom:14px}.form-melding{padding:10px 12px;border-radius:3px;margin-bottom:14px}.form-melding.ok{background:#e7f5ec;color:#1e6b3a}.form-melding.fout{background:#fbeaea;color:#9b1c1c}</style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script></head>
 <body>
 <div id="page">
 
@@ -77,8 +77,8 @@
           </p>
         </div>
 
-        <h2>Stuur een bericht</h2>
-        <form class="contact-form" action="https://formspree.io/f/info@vanderwijk.nl" method="POST">
+        <h2 id="form">Stuur een bericht</h2><p id="form-melding" class="form-melding" hidden></p><script>(function(){var p=new URLSearchParams(location.search),m=document.getElementById('form-melding');if(p.has('verzonden')){m.textContent='Bedankt! Uw bericht is verzonden. Er wordt zo snel mogelijk gereageerd.';m.className='form-melding ok';m.hidden=false}else if(p.has('fout')){m.textContent='Er ging iets mis bij het versturen. Probeer het opnieuw of mail naar info@vanderwijk.nl.';m.className='form-melding fout';m.hidden=false}})();</script>
+        <form class="contact-form" action="/api/contact" method="POST">
           <label for="naam">Naam</label>
           <input type="text" id="naam" name="naam" placeholder="Uw naam" required>
 
@@ -91,7 +91,7 @@
           <label for="bericht">Bericht</label>
           <textarea id="bericht" name="bericht" placeholder="Beschrijf uw project of vraag…" required></textarea>
 
-          <button type="submit" class="btn">Verstuur bericht</button>
+          <p class="hp" aria-hidden="true"><label>Laat dit veld leeg <input type="text" name="website" tabindex="-1" autocomplete="off"></label></p><div class="cf-turnstile" data-sitekey="0x4AAAAAAGvLuy2kf8wYu3o1" data-language="nl"></div><button type="submit" class="btn">Verstuur bericht</button>
         </form>
       </div>
     </article>
