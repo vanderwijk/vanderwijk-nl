@@ -2,7 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "vanderwijk-nl",
   "compatibility_date": "2026-12-01",
-  "assets": {
+  "main": "src/worker.js", "send_email": [{ "name": "EMAIL", "destination_address": "info@vanderwijk.nl" }], "assets": { "binding": "ASSETS",
     "directory": "./"
   }
 }
